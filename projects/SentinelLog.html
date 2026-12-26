@@ -1,0 +1,124 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'"><title>SentinelLog · Security overview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172339;font:14px 'Segoe UI',Arial,sans-serif}header{background:#101e33;color:white}main,nav{width:min(1180px,94%);margin:auto}nav,.flex,button,.title,.metric,.key{display:flex;align-items:center;gap:10px}nav{height:68px}nav strong{font-size:22px;letter-spacing:-.8px}nav span{color:#55e0bb}.push{margin-left:auto}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d9dfe8;border-radius:8px;padding:10px 14px;background:white}button,select{cursor:pointer}button{font-weight:600;font-size:13px;justify-content:center}button:hover,select:hover{filter:brightness(.94)}nav button{background:#20304a;border-color:#394861}.primary{background:#087e70;color:white;border-color:transparent}svg{width:18px;height:18px;flex:none}.title{margin:30px 0 21px;flex-wrap:wrap}h1{font-size:29px;letter-spacing:-1px;margin:0 0 6px}h2{font-size:17px;margin:0;letter-spacing:-.35px}small,.sub{color:#62718a;font-size:13px}section,.metric,dialog{border:1px solid #e0e5ed;background:white;border-radius:14px;box-shadow:0 2px 4px #17233905;padding:21px}section{min-width:0}.grid{display:grid;gap:16px;margin-bottom:18px;grid-template-columns:repeat(4,1fr)}.metric{justify-content:start;gap:15px;text-align:left}.metric svg{background:var(--bg);color:var(--ink);width:44px;height:44px;padding:11px;border-radius:12px}.metric b{display:block;font-size:29px;margin-top:3px}.metric small{font-weight:500}.active{outline:2px solid #098778;outline-offset:-2px}.charts{grid-template-columns:1.85fr 1fr}.key{border:none;padding:6px;font-weight:400;color:#495971}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--c);flex:none}#bars{display:flex;align-items:end;height:168px;background:repeating-linear-gradient(to top,#e9eef4 0 1px,transparent 1px 25%);margin:16px 0 25px 32px;position:relative}.tick{position:absolute;left:-34px;width:26px;text-align:right;font-size:11px;color:#63728a;transform:translateY(50%)}.bar{flex:1;min-width:0;height:100%;background:transparent;flex-direction:column-reverse;justify-content:flex-start;position:relative;padding:0 0.6%;gap:0;border:none;border-radius:3px}.bar:hover,.bar.on{background:#e5edf7}.bar i{width:100%;background:#13a48f}.bar i+i{background:#f16c63;border-radius:4px 4px 0 0}.bar small{position:absolute;bottom:-22px;font-size:11px}#ring{width:146px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}#ring button{width:108px;height:108px;border-radius:50%;flex-direction:column;border:none;gap:0;font-size:28px}#ring small{font-weight:400}#legend{flex:1}#legend button{width:100%;margin:6px 0}.wrap{flex-wrap:wrap}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f5}th{background:#f6f8fb;color:#586983;font-size:12px}tbody tr{cursor:pointer}tbody tr:hover{background:#f5fafb}.pill{padding:4px 9px;border-radius:6px;font-weight:600;font-size:12px}input,select{padding:8px 10px;font-size:13px}dialog{width:min(490px,95%);line-height:1.55}dialog::backdrop{background:#10203c75}label{display:block;font-weight:600;margin:15px 0}textarea{width:100%;font-weight:400}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Consolas,monospace}footer{padding:18px 0 36px}#msg{color:#a34218}button:disabled{opacity:.45;cursor:default}
+@media(max-width:960px){.charts{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#legend{max-width:250px}}@media(max-width:650px){nav .push{font-size:0}nav{gap:4px}section,.metric{padding:12px}.metric{gap:6px}.metric svg{width:28px;height:28px;padding:5px}.grid{gap:9px}.title .push{margin-left:0}.title div:first-child{width:100%}.key{font-size:11px}.bar:nth-of-type(even) small{display:none}#search{width:100%}h1{font-size:24px}}
+[hidden]{display:none!important}#welcome{max-width:700px;margin:8vh auto;padding:clamp(20px,5vw,54px);border-top:5px solid #0e9885}#welcome p,#guide{line-height:1.6;color:#425570}#welcome h1{font-size:clamp(26px,4vw,38px)}#guide{background:#e6f4f2;border-radius:9px;padding:14px;margin-bottom:16px}#source{overflow-wrap:anywhere}#err{color:#ac3333}#home{background:none;border:0;font-size:18px;padding:4px}@media(max-width:650px){.bar:nth-of-type(even) small{display:block}.bar small{font-size:9px}nav strong{font-size:17px}nav button{padding:7px}.title{margin-top:16px}#ring{width:130px}}
+</style>
+<header><nav><svg style="width:34px;height:38px" viewBox="0 0 32 36" fill="none" stroke="#55e0bb" stroke-width="2.4"><path d="M16 2L29 7V17Q29 27 16 34Q3 27 3 17V7Z"/><path d="M6 18H11L14 12L18 23L21 18H26"/></svg><button id=home title="Reset session and return home"><strong>Sentinel<span>Log</span></strong></button><span class=push>● &nbsp; Local only</span><button id=settings>Detection rules</button></nav></header>
+<main><section id=welcome><small style="color:#087e70;font-weight:650">WELCOME TO SENTINELLOG</small><h1>Review suspicious logins</h1><p>Open a CSV or TXT login log to see repeated failures, unusual hours and matches against your flagged IP list. Review alerts by severity and export the results for follow-up.</p><div id=guide>Include a timestamp, username, IPv4 address and login result. Use Detection rules to set work hours and add flagged addresses. No watchlist is active by default.</div><div class="flex wrap"><button class=primary id=begin>Import a log</button><button id=try>Explore sample data</button></div><p><small>Your log stays in this browser tab. Reset session clears the view and rules. Exported files remain on your device.</small></p></section><div id=app hidden><div class=title><div><h1>Security overview</h1><div id=source class=sub></div></div><button class=push id=report>Export CSV</button><button class=primary id=upload>Import log</button></div>
+<div id=guide2 style="border-left:4px solid #0e9885;padding:12px;background:#e3f5f1;line-height:1.6;margin-bottom:16px"></div><p id=msg role=status></p><div class="grid cards" id=cards></div>
+<div class="grid charts"><section><div class="flex wrap"><h2>Login activity</h2><div class=push></div><span class=key><i class=dot style="--c:#13a48f"></i>Successful</span><span class=key><i class=dot style="--c:#f16c63"></i>Failed</span></div><div id=bars></div></section>
+<section><h2>Alert severity</h2><div class=flex style="justify-content:center;gap:7%;min-height:212px"><div id=ring></div><div id=legend></div></div></section></div>
+<section><div class="flex wrap" style="margin-bottom:16px"><h2>Event log</h2><small id=count></small><div class=push></div><input id=search placeholder="Search user or IP" aria-label="Search user or IP"><select id=filter aria-label="Filter events"><option>All events</option><option>Alerts</option><option>Failed</option><option>Flagged IP</option><option>High</option><option>Medium</option><option>Low</option></select><button id=reset>Clear filters</button></div>
+<div class=scroll><table><thead><tr><th>Timestamp ↓</th><th>User</th><th>Source IP</th><th>Login</th><th>Detection</th><th>Severity</th></tr></thead><tbody id=rows></tbody></table></div>
+<div class=flex style="margin-top:14px"><small id=page></small><button class=push id=prev>Previous</button><button id=next>Next</button></div></section>
+<footer class=sub><button id=clear style="margin-bottom:12px">Reset session</button>Charts show the full log. Select a bar or severity to filter the table. Select an event for details. CSV exports all filtered rows.</footer></div></main>
+<dialog id=modal><form method=dialog><button class=push>Close</button></form><div id=body></div></dialog>
+<script>
+const $=id=>document.getElementById(id), icon=d=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'
+$('upload').insertAdjacentHTML('afterbegin',icon('M12 16V3M6 9l6-6 6 6M3 15v6h18v-6'))
+$('report').insertAdjacentHTML('afterbegin',icon('M12 3v13M6 10l6 6 6-6M3 17v4h18v-4'))
+const levels=['High','Medium','Low'],colors=['#ea5965','#efa42d','#567be6'],paths=['M4 3h16v18H4zM8 8h8M8 12h8M8 16h5','M12 2L2 21h20ZM12 9v5M12 17v.2','M12 2l9 4v6q0 6-9 10Q3 18 3 12V6ZM9 9l6 6M15 9l-6 6','M5 22V3q4-2 7 0t8 0v11q-4 2-8 0t-7 0']
+let data=[],nameOfLog,visible=[],offset=0,period=null,rule={n:3,start:8,end:18,ips:[]},skipped=0
+function show(html){$('body').innerHTML=html;$('modal').showModal()}
+function valid(ip){return /^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(ip)&&ip.split('.').every(n=>+n<256)}
+let demoMode=false,personal=rule
+function loadLog(text,name,isDemo=false){
+let lines=text.trim().split(/\r?\n/).filter(x=>x.trim()),head=lines.shift()?.toLowerCase()||'',sep=head.includes('|')?/\|/:head.includes(',')?/,/:/\s+/,parts=l=>l.trim().split(sep).map(s=>s.trim().replace(/^"|"$/g,'')),cols=parts(head),out=[],miss=0
+for(let line of lines){
+ let f=parts(line),get=(...keys)=>f[cols.findIndex(c=>keys.includes(c))]||'',user=get('username','user'),ip=get('ip_address','source_ip','ip'),status=get('status','event_type','event','login_status','result').toLowerCase().replace(/[ _-]/g,''),dt=get('timestamp')||get('date')+' '+get('time'),m=dt.match(/^(\d{4}-\d\d-\d\d)[ T](\d{1,2}):(\d\d):(\d\d)Z?$/)
+ if(!m||!user||!valid(ip)||! /^(loginfailed|failedlogin|failed|failure|loginsuccess|success|successful|successfullogin)$/.test(status)){miss++;continue}
+ let stamp=m[1]+' '+m[2].padStart(2,'0')+':'+m[3]+':'+m[4],t=Date.parse(stamp.replace(' ','T')+'Z')
+ if(!isFinite(t)||new Date(t).toISOString().slice(0,19).replace('T',' ')!==stamp){miss++;continue}
+ out.push({user,ip,t,stamp,h:+m[2],failed:status.includes('fail')})
+}
+if(!out.length)throw Error('No supported login records. Check the header, date, IPv4 and login status. The previous log is unchanged.')
+if(!demoMode)personal=rule
+demoMode=isDemo;rule=isDemo?{n:3,start:8,end:18,ips:['203.0.113.25','192.168.96.200']}:personal
+$('welcome').hidden=true;$('app').hidden=false
+data=out.sort((a,b)=>a.t-b.t);skipped=miss;nameOfLog=name;analyze()
+}
+function analyze(){
+let history=new Map,watch=new Set(rule.ips)
+for(let r of data){
+ let k=r.ip+' '+r.user,a=history.get(k)||[],off=r.h<rule.start||r.h>=rule.end
+ if(r.failed){a.push(r.t);if(a.length>rule.n)a.shift();history.set(k,a)}
+ let burst=r.failed&&a.length===rule.n&&r.t-a[0]<=300000
+ r.flag=watch.has(r.ip);r.reason=[r.flag&&'Flagged IP',burst&&'Repeated failures',off&&'After hours'].filter(Boolean).join(' · ')
+ r.level=r.flag||burst?'High':off&&!r.failed?'Medium':off?'Low':'Normal'
+}
+$('source').textContent=(demoMode?'DEMO · ':'Imported · ')+nameOfLog+'  /  '+data[0].stamp.slice(0,10)+' — '+data.at(-1).stamp.slice(0,10)
+$('msg').textContent=skipped?skipped+' unsupported or invalid rows skipped. Only login records are analyzed.':''
+let alerts=data.filter(r=>r.reason).length
+$('cards').replaceChildren()
+;['Total logins','Alerts','Failed logins','Flagged IP hits'].forEach((s,i)=>{
+let b=document.createElement('button');b.className='metric';b.style='--ink:'+['#4271d8','#bc7515','#d64855','#7355cb'][i]+';--bg:'+['#eaf1ff','#fff5dc','#ffeded','#f0ebff'][i]
+b.innerHTML=icon(paths[i])+'<div><small>'+s+'</small><b>'+[data.length,alerts,data.filter(r=>r.failed).length,data.filter(r=>r.flag).length][i]+'</b></div>';b.onclick=()=>select(['All events','Alerts','Failed','Flagged IP'][i]);$('cards').append(b)})
+let sum=0,stops=[];$('legend').replaceChildren()
+levels.forEach((s,i)=>{let n=data.filter(r=>r.level===s).length,b=document.createElement('button');stops.push(colors[i]+' '+sum+' '+(sum+=n));b.className='key';b.innerHTML='<i class=dot style="--c:'+colors[i]+'"></i>'+s+'<b class=push>'+n+'</b>';b.onclick=()=>select(s);$('legend').append(b)})
+$('ring').style.background=alerts?'conic-gradient('+stops.map(x=>x.replace(/ (\d+)/g,(_,n)=>' '+n/alerts*360+'deg')).join(',')+')':'#eee'
+$('ring').innerHTML='<button>'+alerts+'<small>Alerts</small></button>';$('ring').firstChild.onclick=()=>select('Alerts')
+let high=data.filter(x=>x.level==='High').length
+$('guide2').textContent=(demoMode?'Practice session with simulated records. ':'')+(high?high+' high-severity login'+(high===1?'':'s')+'. Review flagged addresses and repeated failures first. ':alerts?'Review after-hours activity with the account owners. ':'No alerts matched the current rules. ')+(rule.ips.length?rule.ips.length+' watchlist entries. ':'No watchlist configured. ')+'Follow your escalation policy for suspicious activity.'
+draw();select(high?'High':'All events')
+}
+function draw(){
+let day=86400000,start=Math.floor(data[0].t/day)*day,days=Math.floor((data.at(-1).t-start)/day)+1,size=days===1?3600000:Math.ceil(days/20)*day,bins=Array.from({length:Math.ceil(days*day/size)},()=>[0,0])
+for(let r of data){r.bin=Math.floor((r.t-start)/size);bins[r.bin][+r.failed]++}
+let max=Math.ceil(Math.max(...bins.map(([a,b])=>a+b))/4)*4,area=$('bars');area.replaceChildren()
+for(let i=0;i<=4;i++)area.insertAdjacentHTML('beforeend','<span class=tick style="bottom:'+i*25+'%">'+i*max/4+'</span>')
+bins.forEach(([a,b],i)=>{let el=document.createElement('button'),date=new Date(start+size*i).toISOString(),label=days===1?date.slice(11,16):date.slice(5,10)
+el.className='bar';el.title=date.slice(0,16).replace('T',' ')+' · '+size/3600000+'h · '+a+' successful, '+b+' failed';el.setAttribute('aria-label',el.title)
+el.innerHTML='<i style="height:'+100*a/max+'%"></i><i style="height:'+100*b/max+'%"></i><small>'+(i%Math.ceil(bins.length/7)?'':label)+'</small>';el.onclick=()=>{period=period===i?null:i;refresh()};area.append(el)})
+}
+function select(s){period=null;$('search').value='';$('filter').value=s;refresh()}
+function refresh(){
+offset=0;let s=$('filter').value,q=$('search').value.toLowerCase().trim()
+document.querySelectorAll('.bar').forEach((b,i)=>b.classList.toggle('on',i===period))
+visible=data.filter(r=>(period===null||r.bin===period)&&(s==='All events'||s===r.level||s==='Alerts'&&r.reason||s==='Failed'&&r.failed||s==='Flagged IP'&&r.flag)&&(r.user+' '+r.ip).toLowerCase().includes(q)).reverse()
+render()
+}
+function render(){
+$('rows').replaceChildren();$('count').textContent=visible.length+' records'+(period===null?'':' · selected interval')
+for(let r of visible.slice(offset,offset+10)){
+let tr=$('rows').insertRow(),col=colors[levels.indexOf(r.level)]||'#728097'
+for(let v of [r.stamp,r.user,r.ip,r.failed?'Failed':'Successful',r.reason||'—'])tr.insertCell().textContent=v
+tr.cells[3].style.color=r.failed?'#b13544':'#087769';tr.insertCell().innerHTML='<span class=pill style="background:'+col+'19;color:'+(['#b83243','#915708','#3459b3'][levels.indexOf(r.level)]||'#526176')+'">'+r.level+'</span>'
+tr.tabIndex=0;tr.onkeydown=e=>{if(e.key==='Enter')tr.click()};tr.onclick=()=>{show('<h2>Login details</h2><pre id=detail></pre>');$('detail').textContent=Array.from(tr.cells,x=>x.textContent).join('\n')+'\n\n'+(r.reason?'Review the source and account history. Confirm whether the activity was expected before escalating.':'No detection rule matched this login.')}
+}
+$('page').textContent=visible.length?(offset+1)+'–'+Math.min(offset+10,visible.length)+' of '+visible.length:'No matching events'
+$('prev').disabled=!offset;$('next').disabled=offset+10>=visible.length
+}
+$('prev').onclick=()=>{offset-=10;render()};$('next').onclick=()=>{offset+=10;render()};$('reset').onclick=()=>select('All events');$('search').oninput=refresh;$('filter').onchange=refresh
+function save(s,n){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('report').onclick=()=>save('timestamp,user,source_ip,status,severity,detection\r\n'+visible.map(r=>[r.stamp,r.user,r.ip,r.failed?'Failed':'Success',r.level,r.reason].map(x=>'"'+x.replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),demoMode?'DEMO-report.csv':'SentinelLog-report.csv')
+$('settings').onclick=()=>{
+show(`<h2>Detection rules</h2><p>High severity applies to any watchlist hit or a failed login reaching the threshold for the same user and IP within five minutes. Earlier attempts keep their original severity.</p><form id=rules>
+<label>Failure threshold <input id=n type=number min=2 max=100 required value=${rule.n}></label>
+<label>Work hours in log time <br><input id=start type=number min=0 max=23 required value=${rule.start}> to <input id=end type=number min=1 max=24 required value=${rule.end}> (end excluded)</label>
+<p>Outside these hours, successful logins are medium severity and failed logins are low severity unless a high rule applies.</p>
+<label>Flagged IPv4 addresses<textarea id=ips rows=3>${rule.ips.join('\n')}</textarea></label><small>${demoMode?'Demo rules only. Imported logs use separate settings.':'Enter one IPv4 per line. Leave empty to disable the watchlist.'} Changes last until reload.</small><p id=err></p><button class=primary>Apply rules</button></form>`)
+$('rules').onsubmit=e=>{e.preventDefault();let ips=$('ips').value.split(/[\s,]+/).filter(Boolean),start=+$('start').value,end=+$('end').value
+if(start>=end||!ips.every(valid))return $('err').textContent='Check IPv4 addresses and make sure start is earlier than end.'
+rule={n:+$('n').value,start,end,ips};$('modal').close();analyze()}
+}
+const header='timestamp,user,source_ip,status'
+let sample=[header]
+for(let h=0;h<24;h++){
+let total=[1,0,2,0,1,0,1,3,14,23,18,26,12,16,21,30,22,13,4,1,2,0,1,1][h]
+for(let j=0;j<total;j++){
+let burst=[9,11,15].includes(h)&&j<5,k=(h+j)%6
+sample.push('2025-07-30 '+('0'+h).slice(-2)+':'+('0'+(burst?j:Math.floor(60*j/total))).slice(-2)+':12,'+(burst?'guest':['jclark','sgilmore','jdoe','admin','eraab','asmith'][k])+','+([19,22].includes(h)||h===16&&j===12?'203.0.113.25':burst?'10.0.0.100':'192.168.1.'+(10+k))+','+(burst||j%9===2||h===23?'Failed':'Success'))
+}}
+function demo(){loadLog(sample.join('\n'),'Sample data',true)}
+$('upload').onclick=()=>{
+show(`<h2>Import login records</h2><p>Choose a CSV or TXT file up to 2 MB. Use a header and one record per line. Separate fields with commas, tabs or pipes. Avoid delimiters inside values.</p><pre>timestamp,user,source_ip,status
+2025-07-30 08:15:00,guest,10.0.0.100,Failed</pre><p>Use Success or Failed. Separate date and time columns also work. For the course login.txt format, add a status column using known results. Missing results are skipped. Use one time zone throughout.</p><input type=file id=file accept=".csv,.txt" style="width:100%"><p id=err role=alert></p><div class=flex><button id=example>Download sample CSV</button></div>`)
+$('example').onclick=()=>save(sample.join('\n'),'sample.csv')
+$('file').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>2097152)throw Error('File exceeds 2 MB');loadLog(await file.text(),file.name);$('modal').close()}catch(ex){$('err').textContent=ex.message}}
+}
+$('begin').onclick=()=>$('upload').click()
+$('try').onclick=demo
+$('clear').onclick=$('home').onclick=()=>location.reload()
+</script></html>
+
